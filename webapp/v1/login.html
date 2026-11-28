@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1B2838">
+    <title>登录 · 图书借阅管理系统</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <a class="brand" href="login.html">
+            <span class="brand-mark"></span>
+            <span>图书借阅管理系统</span>
+        </a>
+        <div class="topbar-right">
+            <span class="env-badge">M1 认证</span>
+            <a class="btn btn-ghost" href="../login.jsp">旧版入口</a>
+        </div>
+    </header>
+
+    <main class="auth-wrap">
+        <section class="auth-card">
+            <div class="auth-head">
+                <h1>欢迎使用图书借阅管理系统</h1>
+                <p>使用 12 位账号登录；新注册账号需管理员授权后生效。</p>
+            </div>
+
+            <div class="auth-tabs" role="tablist">
+                <button type="button" id="tab-login" class="active" role="tab">登录</button>
+                <button type="button" id="tab-register" role="tab">注册</button>
+            </div>
+
+            <div id="login-pane">
+                <div class="alert" id="login-message"></div>
+                <form id="login-form" novalidate>
+                    <div class="field">
+                        <label for="login-account">12 位账号</label>
+                        <input id="login-account" name="accountId" inputmode="numeric" maxlength="12"
+                               autocomplete="username" placeholder="例如 100000000000" required>
+                    </div>
+                    <div class="field">
+                        <label for="login-password">密码</label>
+                        <input id="login-password" name="password" type="password" autocomplete="current-password"
+                               placeholder="请输入密码" required>
+                    </div>
+                    <div class="field">
+                        <label for="login-captcha">验证码</label>
+                        <div class="field-row">
+                            <input id="login-captcha" name="captchaAnswer" inputmode="numeric"
+                                   autocomplete="off" placeholder="计算结果" required>
+                            <button type="button" class="captcha-question" id="captcha-question"
+                                    title="点击刷新验证码">加载中…</button>
+                        </div>
+                        <input type="hidden" id="captcha-id">
+                    </div>
+                    <button class="btn btn-primary auth-submit" type="submit" id="login-submit">登录</button>
+                </form>
+                <div class="auth-links">
+                    <button type="button" id="forgot-link">忘记密码</button>
+                    <a href="../login.jsp">返回旧版登录</a>
+                </div>
+            </div>
+
+            <div id="register-pane" class="hidden">
+                <div class="alert" id="register-message"></div>
+                <form id="register-form" novalidate>
+                    <div class="field">
+                        <label for="register-account">12 位账号</label>
+                        <input id="register-account" name="accountId" inputmode="numeric" maxlength="12"
+                               autocomplete="username" placeholder="自定义 12 位数字账号" required>
+                    </div>
+                    <div class="field">
+                        <label for="register-username">用户名</label>
+                        <input id="register-username" name="username" maxlength="50"
+                               autocomplete="nickname" placeholder="2–50 个字符" required>
+                    </div>
+                    <div class="field">
+                        <label for="register-phone">手机号</label>
+                        <input id="register-phone" name="phone" inputmode="tel" maxlength="11"
+                               autocomplete="tel" placeholder="11 位手机号" required>
+                    </div>
+                    <div class="field">
+                        <label for="register-password">密码</label>
+                        <input id="register-password" name="password" type="password" minlength="8"
+                               autocomplete="new-password" placeholder="至少 8 位" required>
+                    </div>
+                    <div class="field">
+                        <label for="register-confirm">确认密码</label>
+                        <input id="register-confirm" type="password" minlength="8"
+                               autocomplete="new-password" placeholder="再次输入密码" required>
+                    </div>
+                    <button class="btn btn-primary auth-submit" type="submit" id="register-submit">注册</button>
+                </form>
+                <p class="muted">注册后状态为「待授权」，需 root 在授权管理中通过后才能登录。</p>
+            </div>
+
+            <div id="forgot-pane" class="hidden">
+                <div class="alert" id="forgot-message"></div>
+                <form id="forgot-form" novalidate>
+                    <div class="field">
+                        <label for="forgot-account">12 位账号</label>
+                        <input id="forgot-account" name="accountId" inputmode="numeric" maxlength="12" required>
+                    </div>
+                    <div class="field">
+                        <label for="forgot-username">用户名</label>
+                        <input id="forgot-username" name="username" required>
+                    </div>
+                    <div class="field">
+                        <label for="forgot-phone">注册手机号</label>
+                        <input id="forgot-phone" name="phone" inputmode="tel" maxlength="11" required>
+                    </div>
+                    <button class="btn btn-primary auth-submit" type="submit" id="forgot-submit">验证身份</button>
+                </form>
+                <form id="reset-form" class="hidden" novalidate>
+                    <div class="field">
+                        <label for="reset-password">新密码</label>
+                        <input id="reset-password" type="password" minlength="8"
+                               autocomplete="new-password" placeholder="至少 8 位" required>
+                    </div>
+                    <div class="field">
+                        <label for="reset-confirm">确认新密码</label>
+                        <input id="reset-confirm" type="password" minlength="8"
+                               autocomplete="new-password" placeholder="再次输入新密码" required>
+                    </div>
+                    <button class="btn btn-primary auth-submit" type="submit" id="reset-submit">重置密码</button>
+                </form>
+                <div class="auth-links">
+                    <button type="button" id="forgot-back">返回登录</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/pages/login.js"></script>
+</body>
+</html>

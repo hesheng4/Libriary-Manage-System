@@ -46,7 +46,7 @@ public class AuthorizationDAO {
             return false;
         }
         
-        String sql = "UPDATE users SET is_enabled = 1, authorized_by = ?, authorized_date = NOW() WHERE account_id = ? AND is_root = 0";
+        String sql = "UPDATE users SET is_enabled = 1, authorized_by = ?, authorized_date = NOW() WHERE account_id = ? AND (is_root = 0 OR is_root IS NULL)";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setLong(1, rootId);
@@ -70,7 +70,7 @@ public class AuthorizationDAO {
             return false;
         }
         
-        String sql = "UPDATE users SET is_enabled = 0, authorized_by = NULL, authorized_date = NULL WHERE account_id = ? AND is_root = 0";
+        String sql = "UPDATE users SET is_enabled = 0, authorized_by = NULL, authorized_date = NULL WHERE account_id = ? AND (is_root = 0 OR is_root IS NULL)";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setLong(1, targetId);
@@ -117,7 +117,7 @@ public class AuthorizationDAO {
             return false;
         }
         
-        String sql = "UPDATE users SET is_admin = 1 WHERE account_id = ? AND is_root = 0 AND is_enabled = 1";
+        String sql = "UPDATE users SET is_admin = 1 WHERE account_id = ? AND (is_root = 0 OR is_root IS NULL) AND is_enabled = 1";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setLong(1, targetId);
@@ -140,7 +140,7 @@ public class AuthorizationDAO {
             return false;
         }
         
-        String sql = "UPDATE users SET is_admin = 0 WHERE account_id = ? AND is_root = 0";
+        String sql = "UPDATE users SET is_admin = 0 WHERE account_id = ? AND (is_root = 0 OR is_root IS NULL)";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setLong(1, targetId);
@@ -159,7 +159,7 @@ public class AuthorizationDAO {
      */
     public List<User> getPendingUsers() {
         List<User> users = new ArrayList<>();
-        String sql = "SELECT * FROM users WHERE is_enabled = 0 AND is_root = 0 ORDER BY account_id";
+        String sql = "SELECT * FROM users WHERE is_enabled = 0 AND (is_root = 0 OR is_root IS NULL) ORDER BY account_id";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
@@ -177,7 +177,7 @@ public class AuthorizationDAO {
      */
     public List<User> getAuthorizedUsers() {
         List<User> users = new ArrayList<>();
-        String sql = "SELECT * FROM users WHERE is_enabled = 1 AND is_root = 0 ORDER BY authorized_date DESC";
+        String sql = "SELECT * FROM users WHERE is_enabled = 1 AND (is_root = 0 OR is_root IS NULL) ORDER BY authorized_date DESC";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
@@ -195,7 +195,7 @@ public class AuthorizationDAO {
      */
     public List<User> getAdminUsers() {
         List<User> users = new ArrayList<>();
-        String sql = "SELECT * FROM users WHERE is_admin = 1 AND is_root = 0 ORDER BY account_id";
+        String sql = "SELECT * FROM users WHERE is_admin = 1 AND (is_root = 0 OR is_root IS NULL) ORDER BY account_id";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql);
              ResultSet rs = pstmt.executeQuery()) {
@@ -284,19 +284,19 @@ public class AuthorizationDAO {
         try (Connection conn = DatabaseConnection.getConnection()) {
             // 待授权数量
             try (PreparedStatement pstmt = conn.prepareStatement(
-                    "SELECT COUNT(*) FROM users WHERE is_enabled = 0 AND is_root = 0");
+                    "SELECT COUNT(*) FROM users WHERE is_enabled = 0 AND (is_root = 0 OR is_root IS NULL)");
                  ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) stats.put("pending", rs.getInt(1));
             }
             // 已授权数量
             try (PreparedStatement pstmt = conn.prepareStatement(
-                    "SELECT COUNT(*) FROM users WHERE is_enabled = 1 AND is_root = 0");
+                    "SELECT COUNT(*) FROM users WHERE is_enabled = 1 AND (is_root = 0 OR is_root IS NULL)");
                  ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) stats.put("authorized", rs.getInt(1));
             }
             // 管理员数量
             try (PreparedStatement pstmt = conn.prepareStatement(
-                    "SELECT COUNT(*) FROM users WHERE is_admin = 1 AND is_root = 0");
+                    "SELECT COUNT(*) FROM users WHERE is_admin = 1 AND (is_root = 0 OR is_root IS NULL)");
                  ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) stats.put("admins", rs.getInt(1));
             }

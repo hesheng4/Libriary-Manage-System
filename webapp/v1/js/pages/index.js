@@ -6,6 +6,9 @@
     var meta = document.getElementById('health-meta');
     var json = document.getElementById('health-json');
     var refresh = document.getElementById('refresh-health');
+    var currentUser = document.getElementById('current-user');
+    var welcomeTitle = document.getElementById('welcome-title');
+    var logout = document.getElementById('logout');
 
     function setBadge(kind, text) {
         badge.className = 'badge ' + kind;
@@ -36,6 +39,34 @@
         });
     }
 
+    function loadCurrentUser() {
+        return LibraryApi.get('/auth/me').then(function (response) {
+            if (!response || !response.success) throw new Error('未登录');
+            var user = response.data || {};
+            var role = user.role === 'ROOT' ? 'root' : user.role === 'ADMIN' ? '管理员' : '读者';
+            currentUser.textContent = user.username + ' · ' + role;
+            welcomeTitle.textContent = '你好，' + user.username;
+            if (user.status === 'PENDING') {
+                welcomeTitle.textContent += '（账号待授权）';
+            }
+        }).catch(function (error) {
+            if (error.status === 401) {
+                window.location.href = 'login.html';
+                return;
+            }
+            currentUser.textContent = '会话检查失败';
+        });
+    }
+
     refresh.addEventListener('click', loadHealth);
+    logout.addEventListener('click', function () {
+        LibraryApi.post('/auth/logout').then(function () {
+            window.location.href = 'login.html';
+        }).catch(function () {
+            window.location.href = 'login.html';
+        });
+    });
+
     loadHealth();
+    loadCurrentUser();
 })();

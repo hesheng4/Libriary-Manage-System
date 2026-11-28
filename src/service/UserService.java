@@ -41,6 +41,24 @@ public class UserService {
     }
     
     /**
+     * M1 注册（待授权）：账号默认 is_enabled = 0，需 root 审批。
+     */
+    public boolean registerPending(Long accountId, String username, String password, String phone) {
+        if (accountId == null || accountId.toString().length() != 12) return false;
+        if (username == null || username.trim().length() < 2 || username.trim().length() > 50) return false;
+        if (password == null || password.length() < 8) return false;
+        if (phone == null || !phone.matches("\\d{11}")) return false;
+        return userDAO.registerPending(accountId, username.trim(), password, phone);
+    }
+
+    /**
+     * M1 软停用用户（保留历史数据）。
+     */
+    public boolean disableUser(Long accountId) {
+        return userDAO.disableUser(accountId);
+    }
+
+    /**
      * 检查账号是否存在
      */
     public boolean accountExists(Long accountId) {

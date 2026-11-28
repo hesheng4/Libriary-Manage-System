@@ -151,6 +151,8 @@ public class DatabaseConnection {
 
             stmt.execute("INSERT IGNORE INTO users (account_id, username, password, is_admin) " +
                     "VALUES (100000000000, 'admin', 'admin123', 1)");
+            // 默认 admin 同时是 root，负责新账号授权；已有库执行一次即可
+            stmt.execute("UPDATE users SET is_root = 1 WHERE account_id = 100000000000");
             stmt.execute("INSERT IGNORE INTO categories (category_name, description) VALUES " +
                     "('文学','文学作品类'),('科技','科学技术类'),('历史','历史类'),('教育','教育类'),('艺术','艺术类')");
 

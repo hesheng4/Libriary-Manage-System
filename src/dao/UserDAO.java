@@ -67,6 +67,29 @@ public class UserDAO {
     public boolean register(Long accountId, String username, String password) {
         return register(accountId, username, password, null, false);
     }
+
+    /**
+     * M1 注册：新账号默认未授权（is_enabled = 0），需 root 审批后才能登录。
+     */
+    public boolean registerPending(Long accountId, String username, String password, String phone) {
+        if (accountId == null || accountId.toString().length() != 12) return false;
+        if (phone == null || !phone.matches("\\d{11}")) return false;
+        if (accountExists(accountId) || usernameExists(username)) return false;
+
+        String sql = "INSERT INTO users (account_id, username, password, phone, is_admin, is_root, is_enabled) " +
+                "VALUES (?, ?, ?, ?, 0, 0, 0)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setLong(1, accountId);
+            pstmt.setString(2, username);
+            pstmt.setString(3, PasswordUtil.encode(password));
+            pstmt.setString(4, phone);
+            return pstmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            LOGGER.warning("待授权注册失败: " + e.getMessage());
+            return false;
+        }
+    }
     
     /**
      * 用户登录
@@ -183,6 +206,22 @@ public class UserDAO {
         }
     }
     
+    /**
+     * M1 软停用：保留借阅/日志历史，仅关闭登录。
+     */
+    public boolean disableUser(Long accountId) {
+        if (isProtectedAdmin(accountId)) return false;
+        String sql = "UPDATE users SET is_enabled = 0 WHERE account_id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setLong(1, accountId);
+            return pstmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            LOGGER.warning("停用用户失败: " + e.getMessage());
+            return false;
+        }
+    }
+
     /**
      * 验证用户身份
      */

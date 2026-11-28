@@ -15,8 +15,9 @@
             <span>图书借阅管理系统</span>
         </a>
         <div class="topbar-right">
-            <span class="env-badge">M0 基础平台</span>
-            <a class="btn btn-ghost" href="../login.jsp">旧版入口</a>
+            <span class="env-badge">M1 认证</span>
+            <span class="topbar-user" id="current-user">未登录</span>
+            <button class="btn btn-ghost" id="logout" type="button">退出</button>
         </div>
     </header>
 
@@ -44,11 +45,11 @@
 
         <main class="main">
             <section class="page-head">
-                <p class="eyebrow">M0 · 平台自检</p>
-                <h1>基础平台已就绪</h1>
+                <p class="eyebrow">M1 · 认证与用户</p>
+                <h1 id="welcome-title">基础平台已就绪</h1>
                 <p class="lede">
-                    原生 HTML/CSS/JS 静态页 + Servlet JSON API + 统一响应。
-                    后续模块会按 M1–M9 逐步接入，旧 JSP 页面在对应模块验收前继续可用。
+                    登录后进入 v1 工作台；M1 提供验证码、登录、注册、找回密码、资料与用户管理。
+                    后续模块会按 M2–M9 逐步接入，旧 JSP 页面在对应模块验收前继续可用。
                 </p>
             </section>
 
@@ -72,7 +73,8 @@
                         <li class="done">请求过滤器与同源 Session</li>
                         <li class="done">健康检查接口</li>
                         <li class="done">静态页与 fetch 封装</li>
-                        <li>认证、图书、借阅……按模块接入</li>
+                        <li class="done">M1 认证与用户管理</li>
+                        <li>图书、借阅……按模块接入</li>
                     </ul>
                 </article>
             </section>

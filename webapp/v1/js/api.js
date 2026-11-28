@@ -55,6 +55,9 @@
         put: function (path, data) {
             return request(path, { method: 'PUT', body: jsonBody(data) });
         },
+        patch: function (path, data) {
+            return request(path, { method: 'PATCH', body: jsonBody(data) });
+        },
         del: function (path) {
             return request(path, { method: 'DELETE' });
         }
