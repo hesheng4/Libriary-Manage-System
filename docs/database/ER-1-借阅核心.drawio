@@ -1,75 +1,75 @@
 <mxfile host="app.diagrams.net"><diagram id="8lxexvgi-ri1b" name="ER-1 借阅核心">
-    <mxGraphModel page="1" grid="1" gridSize="10">
+    <mxGraphModel dx="885" dy="632" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="ER-1 借阅核心域" style="text;html=1;fontSize=14;fontStyle=1;fontColor=#000000;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="20" y="12" width="760" height="20" as="geometry"/>
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=14;fontStyle=1;fontColor=#000000;align=left;verticalAlign=middle;whiteSpace=wrap;" value="ER-1 借阅核心域" vertex="1">
+          <mxGeometry height="20" width="760" x="20" y="12" as="geometry"/>
         </mxCell>
-        <mxCell id="note" value="说明：PK=主键，FK=外键；仅列核心属性，完整字段见数据字典；1:N 为 crow's foot 关系。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=8;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
-          <mxGeometry x="20" y="552" width="760" height="26" as="geometry"/>
+        <mxCell id="note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=8;align=left;verticalAlign=middle;spacingLeft=6;" value="说明：PK=主键，FK=外键；仅列核心属性，完整字段见数据字典；1:N 为 crow's foot 关系。" vertex="1">
+          <mxGeometry height="26" width="760" x="20" y="552" as="geometry"/>
         </mxCell>
-        <mxCell id="book_reviews" value="" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="20" y="56" width="232" height="150" as="geometry"/>
+        <mxCell id="book_reviews" parent="1" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="150" width="232" x="20" y="56" as="geometry"/>
         </mxCell>
-        <mxCell id="book_reviews_h" value="book_reviews 书评" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
-          <mxGeometry x="20" y="56" width="232" height="24" as="geometry"/>
+        <mxCell id="book_reviews_h" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" value="book_reviews 书评" vertex="1">
+          <mxGeometry height="24" width="232" x="20" y="56" as="geometry"/>
         </mxCell>
-        <mxCell id="book_reviews_b" value="&lt;b&gt;PK&lt;/b&gt; review_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; account_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; book_id&lt;br&gt;rating (1-5)&lt;br&gt;review_content&lt;br&gt;review_date&lt;br&gt;is_visible" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
-          <mxGeometry x="20" y="80" width="232" height="126" as="geometry"/>
+        <mxCell id="book_reviews_b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" value="&lt;b&gt;PK&lt;/b&gt; review_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; account_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; book_id&lt;br&gt;rating (1-5)&lt;br&gt;review_content&lt;br&gt;review_date&lt;br&gt;is_visible" vertex="1">
+          <mxGeometry height="126" width="232" x="20" y="80" as="geometry"/>
         </mxCell>
-        <mxCell id="users" value="" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="20" y="250" width="232" height="160" as="geometry"/>
+        <mxCell id="users" parent="1" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="160" width="232" x="20" y="250" as="geometry"/>
         </mxCell>
-        <mxCell id="users_h" value="users 用户" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
-          <mxGeometry x="20" y="250" width="232" height="24" as="geometry"/>
+        <mxCell id="users_h" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" value="users 用户" vertex="1">
+          <mxGeometry height="24" width="232" x="20" y="250" as="geometry"/>
         </mxCell>
-        <mxCell id="users_b" value="&lt;b&gt;PK&lt;/b&gt; account_id&lt;br&gt;username&lt;br&gt;password&lt;br&gt;phone&lt;br&gt;is_admin / is_root&lt;br&gt;is_enabled&lt;br&gt;borrow_limit&lt;br&gt;is_blacklisted" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
-          <mxGeometry x="20" y="274" width="232" height="136" as="geometry"/>
+        <mxCell id="users_b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" value="&lt;b&gt;PK&lt;/b&gt; account_id&lt;br&gt;username&lt;br&gt;password&lt;br&gt;phone&lt;br&gt;is_admin / is_root&lt;br&gt;is_enabled&lt;br&gt;borrow_limit&lt;br&gt;is_blacklisted" vertex="1">
+          <mxGeometry height="136" width="232" x="20" y="274" as="geometry"/>
         </mxCell>
-        <mxCell id="categories" value="" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="284" y="56" width="232" height="110" as="geometry"/>
+        <mxCell id="categories" parent="1" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="110" width="232" x="284" y="56" as="geometry"/>
         </mxCell>
-        <mxCell id="categories_h" value="categories 分类" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
-          <mxGeometry x="284" y="56" width="232" height="24" as="geometry"/>
+        <mxCell id="categories_h" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" value="categories 分类" vertex="1">
+          <mxGeometry height="24" width="232" x="284" y="56" as="geometry"/>
         </mxCell>
-        <mxCell id="categories_b" value="&lt;b&gt;PK&lt;/b&gt; category_id&lt;br&gt;category_name&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; parent_id (自关联)&lt;br&gt;level" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
-          <mxGeometry x="284" y="80" width="232" height="86" as="geometry"/>
+        <mxCell id="categories_b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" value="&lt;b&gt;PK&lt;/b&gt; category_id&lt;br&gt;category_name&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; parent_id (自关联)&lt;br&gt;level" vertex="1">
+          <mxGeometry height="86" width="232" x="284" y="80" as="geometry"/>
         </mxCell>
-        <mxCell id="borrow_records" value="" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="284" y="240" width="232" height="180" as="geometry"/>
+        <mxCell id="borrow_records" parent="1" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="180" width="232" x="284" y="240" as="geometry"/>
         </mxCell>
-        <mxCell id="borrow_records_h" value="borrow_records 借阅记录" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
-          <mxGeometry x="284" y="240" width="232" height="24" as="geometry"/>
+        <mxCell id="borrow_records_h" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" value="borrow_records 借阅记录" vertex="1">
+          <mxGeometry height="24" width="232" x="284" y="240" as="geometry"/>
         </mxCell>
-        <mxCell id="borrow_records_b" value="&lt;b&gt;PK&lt;/b&gt; record_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; account_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; book_id&lt;br&gt;borrow_date&lt;br&gt;due_date&lt;br&gt;return_date&lt;br&gt;status&lt;br&gt;renew_count&lt;br&gt;fine_amount" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
-          <mxGeometry x="284" y="264" width="232" height="156" as="geometry"/>
+        <mxCell id="borrow_records_b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" value="&lt;b&gt;PK&lt;/b&gt; record_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; account_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; book_id&lt;br&gt;borrow_date&lt;br&gt;due_date&lt;br&gt;return_date&lt;br&gt;status&lt;br&gt;renew_count&lt;br&gt;fine_amount" vertex="1">
+          <mxGeometry height="156" width="232" x="284" y="264" as="geometry"/>
         </mxCell>
-        <mxCell id="books" value="" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="548" y="56" width="232" height="180" as="geometry"/>
+        <mxCell id="books" parent="1" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="180" width="232" x="548" y="56" as="geometry"/>
         </mxCell>
-        <mxCell id="books_h" value="books 图书" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
-          <mxGeometry x="548" y="56" width="232" height="24" as="geometry"/>
+        <mxCell id="books_h" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" value="books 图书" vertex="1">
+          <mxGeometry height="24" width="232" x="548" y="56" as="geometry"/>
         </mxCell>
-        <mxCell id="books_b" value="&lt;b&gt;PK&lt;/b&gt; book_id&lt;br&gt;title&lt;br&gt;author&lt;br&gt;isbn&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; category_id&lt;br&gt;total_copies&lt;br&gt;available_copies&lt;br&gt;publisher" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
-          <mxGeometry x="548" y="80" width="232" height="156" as="geometry"/>
+        <mxCell id="books_b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" value="&lt;b&gt;PK&lt;/b&gt; book_id&lt;br&gt;title&lt;br&gt;author&lt;br&gt;isbn&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; category_id&lt;br&gt;total_copies&lt;br&gt;available_copies&lt;br&gt;publisher" vertex="1">
+          <mxGeometry height="156" width="232" x="548" y="80" as="geometry"/>
         </mxCell>
-        <mxCell id="reservations" value="" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="548" y="280" width="232" height="150" as="geometry"/>
+        <mxCell id="reservations" parent="1" style="rounded=0;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="150" width="232" x="548" y="280" as="geometry"/>
         </mxCell>
-        <mxCell id="reservations_h" value="reservations 预约" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" vertex="1" parent="1">
-          <mxGeometry x="548" y="280" width="232" height="24" as="geometry"/>
+        <mxCell id="reservations_h" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=10;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=6;" value="reservations 预约" vertex="1">
+          <mxGeometry height="24" width="232" x="548" y="280" as="geometry"/>
         </mxCell>
-        <mxCell id="reservations_b" value="&lt;b&gt;PK&lt;/b&gt; reservation_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; account_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; book_id&lt;br&gt;reservation_date&lt;br&gt;status&lt;br&gt;notify_date&lt;br&gt;expire_date" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
-          <mxGeometry x="548" y="304" width="232" height="126" as="geometry"/>
+        <mxCell id="reservations_b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=9;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" value="&lt;b&gt;PK&lt;/b&gt; reservation_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; account_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; book_id&lt;br&gt;reservation_date&lt;br&gt;status&lt;br&gt;notify_date&lt;br&gt;expire_date" vertex="1">
+          <mxGeometry height="126" width="232" x="548" y="304" as="geometry"/>
         </mxCell>
-        <mxCell id="e1" value="1:N 撰写" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="users" target="book_reviews">
+        <mxCell id="e1" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="book_reviews" value="1:N 撰写">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e2" value="1:N 借阅" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="users" target="borrow_records">
+        <mxCell id="e2" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="borrow_records" value="1:N 借阅">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e3" value="1:N 被评" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="books" target="book_reviews">
+        <mxCell id="e3" edge="1" parent="1" source="books" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" target="book_reviews" value="1:N 被评">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="664" y="40"/>
@@ -77,10 +77,10 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e4" value="1:N 分类" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="categories" target="books">
+        <mxCell id="e4" edge="1" parent="1" source="categories" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" target="books" value="1:N 分类">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e5" value="1:N 借出" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="books" target="borrow_records">
+        <mxCell id="e5" edge="1" parent="1" source="books" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0;exitY=1;entryX=1;entryY=0.5;" target="borrow_records" value="1:N 借出">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="536" y="236"/>
@@ -88,10 +88,10 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="e6" value="1:N 被预约" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="books" target="reservations">
+        <mxCell id="e6" edge="1" parent="1" source="books" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="reservations" value="1:N 被预约">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e7" value="1:N 预约" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="users" target="reservations">
+        <mxCell id="e7" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;endArrow=ERmany;startFill=1;endFill=1;strokeColor=#000000;strokeWidth=1.2;fontSize=8;fontColor=#000000;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="reservations" value="1:N 预约">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="136" y="442"/>
