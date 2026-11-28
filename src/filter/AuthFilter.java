@@ -34,6 +34,7 @@ public class AuthFilter implements Filter {
             requestURI.contains("/api/v1/auth/") ||
             requestURI.contains("/api/v1/books") ||
             requestURI.contains("/api/v1/categories") ||
+            requestURI.contains("/api/v1/borrows") ||
             requestURI.contains("/api/captcha")) {
             chain.doFilter(request, response);
             return;

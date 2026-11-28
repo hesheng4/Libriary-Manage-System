@@ -58,7 +58,7 @@
             return user;
         }).catch(function (error) {
             if (error.status === 401) {
-                if (options.requireAdmin) {
+                if (options.requireAdmin || options.requireLogin) {
                     global.location.href = (options.loginUrl || '../login.html')
                         + '?next=' + encodeURIComponent(global.location.href);
                     return null;
@@ -67,7 +67,7 @@
                 return null;
             }
             setUser(null);
-            if (options.requireAdmin) {
+            if (options.requireAdmin || options.requireLogin) {
                 showMessage(options.messageBox, '会话检查失败：' + error.message, 'error');
             }
             return null;

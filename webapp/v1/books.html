@@ -16,7 +16,7 @@
             <span>图书借阅管理系统</span>
         </a>
         <div class="topbar-right">
-            <span class="env-badge">M2 书库</span>
+            <span class="env-badge">M3 借阅</span>
             <a class="topbar-link" href="index.html">工作台</a>
             <span class="topbar-user" id="current-user">访客</span>
             <a class="btn btn-ghost" id="auth-action" href="login.html">登录</a>
@@ -30,7 +30,7 @@
             <span class="nav-item disabled">图书推荐 <em>M7</em></span>
 
             <p class="nav-group">个人</p>
-            <span class="nav-item disabled">我的借阅 <em>M3</em></span>
+            <a class="nav-item" href="borrows.html">我的借阅</a>
             <span class="nav-item disabled">我的预约 <em>M4</em></span>
             <span class="nav-item disabled">我的评论 <em>M5</em></span>
             <span class="nav-item disabled">个人中心 <em>M1</em></span>
@@ -38,6 +38,7 @@
             <p class="nav-group">管理</p>
             <a class="nav-item" data-admin-only hidden href="admin/books.html">图书管理</a>
             <a class="nav-item" data-admin-only hidden href="admin/categories.html">分类管理</a>
+            <a class="nav-item" data-admin-only hidden href="admin/borrows.html">借阅管理</a>
             <span class="nav-item disabled">数据统计 <em>M8</em></span>
 
             <div class="sidebar-foot">
@@ -48,9 +49,9 @@
 
         <main class="main">
             <section class="page-head">
-                <p class="eyebrow">M2 · 馆藏目录</p>
+                <p class="eyebrow">M3 · 馆藏与借阅</p>
                 <h1>书库检索</h1>
-                <p class="lede">按书名、作者、ISBN、出版社或分类查找馆藏；登录后可借阅、预约与评论（M3–M5 接入）。</p>
+                <p class="lede">按书名、作者、ISBN、出版社或分类查找馆藏；登录后可直接借阅，预约与评论按 M4–M5 接入。</p>
             </section>
 
             <form class="toolbar" id="search-form">

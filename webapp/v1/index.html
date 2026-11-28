@@ -16,7 +16,7 @@
             <span>图书借阅管理系统</span>
         </a>
         <div class="topbar-right">
-            <span class="env-badge">M2 书库</span>
+            <span class="env-badge">M3 流通</span>
             <a class="topbar-link" href="books.html">书库检索</a>
             <span class="topbar-user" id="current-user">未登录</span>
             <button class="btn btn-ghost" id="logout" type="button">退出</button>
@@ -30,7 +30,7 @@
             <span class="nav-item disabled">图书推荐 <em>M7</em></span>
 
             <p class="nav-group">个人</p>
-            <span class="nav-item disabled">我的借阅 <em>M3</em></span>
+            <a class="nav-item" href="borrows.html">我的借阅</a>
             <span class="nav-item disabled">我的预约 <em>M4</em></span>
             <span class="nav-item disabled">我的评论 <em>M5</em></span>
             <span class="nav-item disabled">个人中心 <em>M1</em></span>
@@ -38,6 +38,7 @@
             <p class="nav-group">管理</p>
             <a class="nav-item" href="admin/books.html">图书管理</a>
             <a class="nav-item" href="admin/categories.html">分类管理</a>
+            <a class="nav-item" href="admin/borrows.html">借阅管理</a>
             <span class="nav-item disabled">数据统计 <em>M8</em></span>
 
             <div class="sidebar-foot">
@@ -48,10 +49,10 @@
 
         <main class="main">
             <section class="page-head">
-                <p class="eyebrow">M2 · 图书与分类</p>
-                <h1 id="welcome-title">馆藏工作台</h1>
+                <p class="eyebrow">M3 · 借阅流通</p>
+                <h1 id="welcome-title">馆藏与流通工作台</h1>
                 <p class="lede">
-                    书库检索、图书详情、图书管理与分类管理已接入；后续借阅、预约、书评按 M3–M9 逐步开放。
+                    书库检索、图书详情、借阅/续借/归还与后台流通管理已接入；预约、书评、罚款与统计按 M4–M9 逐步开放。
                     旧 JSP 页面在对应模块验收前继续可用。
                 </p>
             </section>
@@ -69,7 +70,7 @@
                 <article class="card">
                     <div class="card-head">
                         <h2>当前阶段</h2>
-                        <span class="badge">M2</span>
+                        <span class="badge">M3</span>
                     </div>
                     <ul class="check-list">
                         <li class="done">统一响应信封与 traceId</li>
@@ -78,7 +79,8 @@
                         <li class="done">静态页与 fetch 封装</li>
                         <li class="done">M1 认证与用户管理</li>
                         <li class="done">M2 图书与分类管理</li>
-                        <li>借阅、预约、书评……按模块接入</li>
+                        <li class="done">M3 借阅、续借与归还</li>
+                        <li>预约、书评、罚款与统计……按模块接入</li>
                     </ul>
                 </article>
             </section>
@@ -101,8 +103,10 @@
                     <a href="book-detail.html?bookId=1">图书详情</a>
                     <a href="admin/books.html">图书管理</a>
                     <a href="admin/categories.html">分类管理</a>
+                    <a href="borrows.html">我的借阅</a>
+                    <a href="admin/borrows.html">借阅管理</a>
                 </div>
-                <p class="muted">当前交付到 M2；借阅、预约、书评将按里程碑接入，旧版 JSP 页面仍可访问。</p>
+                <p class="muted">当前交付到 M3；预约、书评、罚款与统计将按里程碑接入，旧版 JSP 页面仍可访问。</p>
             </section>
         </main>
     </div>
