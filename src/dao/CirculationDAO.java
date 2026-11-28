@@ -132,6 +132,18 @@ public class CirculationDAO {
         }
     }
 
+    /** 借阅成功后，把该用户这本书的已通知预约标记为已完成。 */
+    public boolean completeNotifiedReservation(Connection conn, long accountId, int bookId)
+            throws SQLException {
+        String sql = "UPDATE reservations SET status = '已完成' " +
+                "WHERE account_id = ? AND book_id = ? AND status IN ('已通知', '可借阅')";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, accountId);
+            ps.setInt(2, bookId);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
     public boolean hasActiveBorrow(Connection conn, long accountId, int bookId) throws SQLException {
         String sql = "SELECT 1 FROM borrow_records WHERE account_id = ? AND book_id = ? " +
                 "AND status = ? LIMIT 1";

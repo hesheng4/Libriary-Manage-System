@@ -16,7 +16,7 @@
             <span>图书借阅管理系统</span>
         </a>
         <div class="topbar-right">
-            <span class="env-badge">M3 借阅</span>
+            <span class="env-badge">M4 预约</span>
             <a class="topbar-link" href="books.html">书库检索</a>
             <a class="topbar-link" href="index.html">工作台</a>
             <span class="topbar-user" id="current-user">访客</span>
@@ -32,11 +32,12 @@
 
             <p class="nav-group">个人</p>
             <a class="nav-item is-active" href="borrows.html">我的借阅</a>
-            <span class="nav-item disabled">我的预约 <em>M4</em></span>
+            <a class="nav-item" href="reservations.html">我的预约</a>
             <span class="nav-item disabled">我的评论 <em>M5</em></span>
             <span class="nav-item disabled">个人中心 <em>M1</em></span>
 
             <p class="nav-group">管理</p>
+            <a class="nav-item" data-admin-only hidden href="admin/reservations.html">预约管理</a>
             <a class="nav-item" data-admin-only hidden href="admin/borrows.html">借阅管理</a>
             <a class="nav-item" data-admin-only hidden href="admin/books.html">图书管理</a>
             <a class="nav-item" data-admin-only hidden href="admin/categories.html">分类管理</a>
@@ -50,9 +51,9 @@
 
         <main class="main">
             <section class="page-head">
-                <p class="eyebrow">M3 · 借阅流通</p>
+<p class="eyebrow">M4 · 借阅与预约</p>
                 <h1>我的借阅</h1>
-                <p class="lede">查看当前在借与历史记录，支持在线续借和归还；逾期记录会按天生成罚款，请留意应还日期。</p>
+                    <p class="lede">查看当前在借与历史记录，支持在线续借和归还；预约到书后可在“我的预约”查看取书期限。</p>
             </section>
 
             <div class="message-stack">

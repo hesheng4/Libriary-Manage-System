@@ -15,6 +15,7 @@ public class Reservation {
     private String status;  // 等待中、已通知、已取消、已完成
     private Timestamp notifyDate;
     private Timestamp expireDate;
+    private Integer queuePosition;
     
     public Reservation() {}
     
@@ -44,4 +45,7 @@ public class Reservation {
     
     public Timestamp getExpireDate() { return expireDate; }
     public void setExpireDate(Timestamp expireDate) { this.expireDate = expireDate; }
+
+    public Integer getQueuePosition() { return queuePosition; }
+    public void setQueuePosition(Integer queuePosition) { this.queuePosition = queuePosition; }
 }

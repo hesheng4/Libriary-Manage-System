@@ -85,6 +85,8 @@ public class CirculationService {
             }
 
             int recordId = dao.insertBorrow(conn, accountId, bookId);
+            // 如果借阅者之前已被通知预约到书，借阅成功即完成预约。
+            dao.completeNotifiedReservation(conn, accountId, bookId);
             BorrowRecord fresh = dao.findById(conn, recordId);
             if (fresh == null) {
                 throw new BorrowException(500, "INTERNAL_ERROR", "借阅记录创建后查询失败");
