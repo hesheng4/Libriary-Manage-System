@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import util.AppLogger;
@@ -87,6 +88,79 @@ public class CategoryDAO {
         }
     }
     
+    /**
+     * 添加分类并返回生成的主键。
+     */
+    public Integer addCategoryWithId(Category category) {
+        String sql = "INSERT INTO categories (category_name, description, parent_id, level) VALUES (?, ?, ?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            pstmt.setString(1, category.getCategoryName());
+            pstmt.setString(2, category.getDescription());
+            if (category.getParentId() != null) {
+                pstmt.setInt(3, category.getParentId());
+                pstmt.setInt(4, category.getLevel() != null ? category.getLevel() : 2);
+            } else {
+                pstmt.setNull(3, java.sql.Types.INTEGER);
+                pstmt.setInt(4, 1);
+            }
+            if (pstmt.executeUpdate() == 0) return null;
+            try (ResultSet keys = pstmt.getGeneratedKeys()) {
+                if (keys.next()) return keys.getInt(1);
+            }
+        } catch (SQLException e) {
+            LOGGER.warning("添加分类失败: " + e.getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * 分类名称是否已存在。
+     */
+    public boolean categoryNameExists(String name, Integer excludeId) {
+        if (name == null || name.isBlank()) return false;
+        String sql = "SELECT COUNT(*) FROM categories WHERE category_name = ?" +
+                (excludeId == null ? "" : " AND category_id <> ?");
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, name);
+            if (excludeId != null) pstmt.setInt(2, excludeId);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                return rs.next() && rs.getInt(1) > 0;
+            }
+        } catch (SQLException e) {
+            LOGGER.warning("分类名称查重失败: " + e.getMessage());
+            return true;
+        }
+    }
+
+    /**
+     * 分类下是否仍有图书。
+     */
+    public boolean hasBooks(Integer categoryId) {
+        return countByCategory("SELECT COUNT(*) FROM books WHERE category_id = ?", categoryId);
+    }
+
+    /**
+     * 分类是否仍有子分类。
+     */
+    public boolean hasChildren(Integer categoryId) {
+        return countByCategory("SELECT COUNT(*) FROM categories WHERE parent_id = ?", categoryId);
+    }
+
+    private boolean countByCategory(String sql, Integer categoryId) {
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, categoryId);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                return rs.next() && rs.getInt(1) > 0;
+            }
+        } catch (SQLException e) {
+            LOGGER.warning("分类关联检查失败: " + e.getMessage());
+            return true;
+        }
+    }
+
     /**
      * 更新分类
      */

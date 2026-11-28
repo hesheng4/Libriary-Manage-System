@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1B2838">
-    <title>图书借阅管理系统 · 平台自检</title>
+    <title>工作台 · 图书借阅管理系统</title>
     <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/catalog.css">
 </head>
 <body>
 <div class="app-shell">
@@ -15,7 +16,8 @@
             <span>图书借阅管理系统</span>
         </a>
         <div class="topbar-right">
-            <span class="env-badge">M1 认证</span>
+            <span class="env-badge">M2 书库</span>
+            <a class="topbar-link" href="books.html">书库检索</a>
             <span class="topbar-user" id="current-user">未登录</span>
             <button class="btn btn-ghost" id="logout" type="button">退出</button>
         </div>
@@ -24,7 +26,7 @@
     <div class="layout">
         <aside class="sidebar">
             <p class="nav-group">书库</p>
-            <span class="nav-item disabled">图书查询 <em>M2</em></span>
+            <a class="nav-item is-active" href="books.html">图书查询</a>
             <span class="nav-item disabled">图书推荐 <em>M7</em></span>
 
             <p class="nav-group">个人</p>
@@ -34,7 +36,8 @@
             <span class="nav-item disabled">个人中心 <em>M1</em></span>
 
             <p class="nav-group">管理</p>
-            <span class="nav-item disabled">图书管理 <em>M2</em></span>
+            <a class="nav-item" href="admin/books.html">图书管理</a>
+            <a class="nav-item" href="admin/categories.html">分类管理</a>
             <span class="nav-item disabled">数据统计 <em>M8</em></span>
 
             <div class="sidebar-foot">
@@ -45,11 +48,11 @@
 
         <main class="main">
             <section class="page-head">
-                <p class="eyebrow">M1 · 认证与用户</p>
-                <h1 id="welcome-title">基础平台已就绪</h1>
+                <p class="eyebrow">M2 · 图书与分类</p>
+                <h1 id="welcome-title">馆藏工作台</h1>
                 <p class="lede">
-                    登录后进入 v1 工作台；M1 提供验证码、登录、注册、找回密码、资料与用户管理。
-                    后续模块会按 M2–M9 逐步接入，旧 JSP 页面在对应模块验收前继续可用。
+                    书库检索、图书详情、图书管理与分类管理已接入；后续借阅、预约、书评按 M3–M9 逐步开放。
+                    旧 JSP 页面在对应模块验收前继续可用。
                 </p>
             </section>
 
@@ -66,7 +69,7 @@
                 <article class="card">
                     <div class="card-head">
                         <h2>当前阶段</h2>
-                        <span class="badge">M0</span>
+                        <span class="badge">M2</span>
                     </div>
                     <ul class="check-list">
                         <li class="done">统一响应信封与 traceId</li>
@@ -74,7 +77,8 @@
                         <li class="done">健康检查接口</li>
                         <li class="done">静态页与 fetch 封装</li>
                         <li class="done">M1 认证与用户管理</li>
-                        <li>图书、借阅……按模块接入</li>
+                        <li class="done">M2 图书与分类管理</li>
+                        <li>借阅、预约、书评……按模块接入</li>
                     </ul>
                 </article>
             </section>
@@ -89,16 +93,16 @@
 
             <section class="card">
                 <div class="card-head">
-                    <h2>后续页面占位</h2>
+                    <h2>快捷入口</h2>
                     <span class="muted">M1–M9</span>
                 </div>
                 <div class="quick-links">
-                    <span>登录 / 注册</span>
-                    <span>书库检索</span>
-                    <span>我的借阅</span>
-                    <span>数据统计</span>
+                    <a href="books.html">书库检索</a>
+                    <a href="book-detail.html?bookId=1">图书详情</a>
+                    <a href="admin/books.html">图书管理</a>
+                    <a href="admin/categories.html">分类管理</a>
                 </div>
-                <p class="muted">当前只交付 M0；认证页在 M1 接入，旧版页面仍可访问。</p>
+                <p class="muted">当前交付到 M2；借阅、预约、书评将按里程碑接入，旧版 JSP 页面仍可访问。</p>
             </section>
         </main>
     </div>

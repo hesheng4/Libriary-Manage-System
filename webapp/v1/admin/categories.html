@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1B2838">
+    <title>分类管理 · 图书借阅管理系统</title>
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="stylesheet" href="../css/catalog.css">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <a class="brand" href="../index.html">
+            <span class="brand-mark"></span>
+            <span>图书借阅管理系统</span>
+        </a>
+        <div class="topbar-right">
+            <span class="env-badge">M2 管理</span>
+            <a class="topbar-link" href="../index.html">工作台</a>
+            <span class="topbar-user" id="current-user">管理员</span>
+            <a class="btn btn-ghost" id="auth-action" href="../login.html">登录</a>
+        </div>
+    </header>
+
+    <div class="layout admin-layout">
+        <aside class="sidebar">
+            <p class="nav-group">书库</p>
+            <a class="nav-item" href="../books.html">图书查询</a>
+            <span class="nav-item disabled">图书推荐 <em>M7</em></span>
+
+            <p class="nav-group">个人</p>
+            <span class="nav-item disabled">我的借阅 <em>M3</em></span>
+            <span class="nav-item disabled">我的预约 <em>M4</em></span>
+            <span class="nav-item disabled">我的评论 <em>M5</em></span>
+            <span class="nav-item disabled">个人中心 <em>M1</em></span>
+
+            <p class="nav-group">管理（仅管理员）</p>
+            <a class="nav-item " href="books.html">图书管理</a>
+            <a class="nav-item is-active" href="categories.html">分类管理</a>
+            <span class="nav-item disabled">用户管理 <em>M1</em></span>
+            <span class="nav-item disabled">数据统计 <em>M8</em></span>
+
+            <div class="sidebar-foot">
+                <span>v0.1.0 · 简单栈</span>
+                <span>管理员 · 馆藏维护</span>
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="page-head">
+                <p class="eyebrow">M2 · 馆藏维护</p>
+                <h1>分类管理</h1>
+                <p class="lede">分类最多两级；删除前必须没有子分类和关联图书，否则系统会拒绝删除并提示原因。</p>
+            </section>
+
+            <div class="message-stack">
+                <div class="inline-alert" id="page-message"></div>
+            </div>
+
+            <div class="toolbar">
+                <div class="control grow">
+                    <label>分类结构</label>
+                    <span class="muted-cell">一级分类用于导航，二级分类用于细分馆藏。</span>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" id="btn-add" type="button">+ 新增分类</button>
+                </div>
+            </div>
+
+            <div class="result-bar">
+                <span>共 <strong id="result-count">—</strong> 个分类</span>
+                <span class="muted-cell">分类删除后不可恢复</span>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>分类名称</th>
+                        <th>层级</th>
+                        <th>父分类</th>
+                        <th class="hide-sm">描述</th>
+                        <th class="ops">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="category-rows">
+                    <tr><td colspan="5" class="muted-cell">正在加载分类…</td></tr>
+                    </tbody>
+                </table>
+                <div class="empty-state" id="empty-state" hidden>
+                    <strong>还没有分类</strong>
+                    <span>点击“新增分类”建立馆藏分类结构。</span>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="category-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+        <div class="modal-head">
+            <h2 id="category-modal-title">新增分类</h2>
+            <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+        </div>
+        <form id="category-form">
+            <div class="modal-body">
+                <div class="inline-alert" id="modal-message"></div>
+                <div class="form-grid">
+                    <div class="field span-2">
+                        <label for="category-name">分类名称 <span class="required">*</span></label>
+                        <input id="category-name" maxlength="50" placeholder="例如：计算机" required>
+                    </div>
+                    <div class="field span-2">
+                        <label for="category-parent">父分类</label>
+                        <select id="category-parent">
+                            <option value="">无（作为一级分类）</option>
+                        </select>
+                        <p class="form-hint">选择父分类后创建二级分类；分类最多支持两级。</p>
+                    </div>
+                    <div class="field span-2">
+                        <label for="category-description">描述</label>
+                        <textarea id="category-description" maxlength="500" placeholder="可选，说明该分类的收录范围"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-ghost" type="button" data-close-modal>取消</button>
+                <button class="btn btn-primary" type="submit" id="category-submit">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>window.LIBRARY_API_BASE = new URL('../../api/v1/', document.baseURI).toString();</script>
+<script src="../js/api.js"></script>
+<script src="../js/pages/catalog-common.js"></script>
+<script src="../js/pages/admin-categories.js"></script>
+</body>
+</html>

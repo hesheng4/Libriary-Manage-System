@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1B2838">
+    <title>图书管理 · 图书借阅管理系统</title>
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="stylesheet" href="../css/catalog.css">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <a class="brand" href="../index.html">
+            <span class="brand-mark"></span>
+            <span>图书借阅管理系统</span>
+        </a>
+        <div class="topbar-right">
+            <span class="env-badge">M2 管理</span>
+            <a class="topbar-link" href="../index.html">工作台</a>
+            <span class="topbar-user" id="current-user">管理员</span>
+            <a class="btn btn-ghost" id="auth-action" href="../login.html">登录</a>
+        </div>
+    </header>
+
+    <div class="layout admin-layout">
+        <aside class="sidebar">
+            <p class="nav-group">书库</p>
+            <a class="nav-item" href="../books.html">图书查询</a>
+            <span class="nav-item disabled">图书推荐 <em>M7</em></span>
+
+            <p class="nav-group">个人</p>
+            <span class="nav-item disabled">我的借阅 <em>M3</em></span>
+            <span class="nav-item disabled">我的预约 <em>M4</em></span>
+            <span class="nav-item disabled">我的评论 <em>M5</em></span>
+            <span class="nav-item disabled">个人中心 <em>M1</em></span>
+
+            <p class="nav-group">管理（仅管理员）</p>
+            <a class="nav-item is-active" href="books.html">图书管理</a>
+            <a class="nav-item " href="categories.html">分类管理</a>
+            <span class="nav-item disabled">用户管理 <em>M1</em></span>
+            <span class="nav-item disabled">数据统计 <em>M8</em></span>
+
+            <div class="sidebar-foot">
+                <span>v0.1.0 · 简单栈</span>
+                <span>管理员 · 馆藏维护</span>
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="page-head">
+                <p class="eyebrow">M2 · 馆藏维护</p>
+                <h1>图书管理</h1>
+                <p class="lede">维护书名、作者、ISBN、分类与馆藏册数；编辑总册数时系统自动按差额调整可借册数。</p>
+            </section>
+
+            <div class="message-stack">
+                <div class="inline-alert" id="page-message"></div>
+            </div>
+
+            <form class="toolbar" id="filter-form">
+                <div class="control grow">
+                    <label for="keyword">检索</label>
+                    <input type="search" id="keyword" placeholder="书名 / 作者 / ISBN / 出版社" autocomplete="off">
+                </div>
+                <div class="control">
+                    <label for="category-filter">分类</label>
+                    <select id="category-filter">
+                        <option value="">全部分类</option>
+                    </select>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" type="submit">筛选</button>
+                    <button class="btn btn-ghost" id="btn-add" type="button">+ 新增图书</button>
+                </div>
+            </form>
+
+            <div class="result-bar">
+                <span>共 <strong id="result-count">—</strong> 种图书</span>
+                <span class="muted-cell">删除仅适用于没有借阅历史的图书</span>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>图书</th>
+                        <th>分类</th>
+                        <th>馆藏 / 可借</th>
+                        <th class="hide-sm">入藏日期</th>
+                        <th class="ops">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="book-rows">
+                    <tr><td colspan="5" class="muted-cell">正在加载…</td></tr>
+                    </tbody>
+                </table>
+                <div class="empty-state" id="empty-state" hidden>
+                    <strong>还没有匹配的图书</strong>
+                    <span>调整筛选条件，或点击“新增图书”录入馆藏。</span>
+                </div>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+        </main>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="book-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="book-modal-title">
+        <div class="modal-head">
+            <h2 id="book-modal-title">新增图书</h2>
+            <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+        </div>
+        <form id="book-form">
+            <div class="modal-body">
+                <div class="inline-alert" id="modal-message"></div>
+                <input type="hidden" id="book-id">
+                <div class="form-grid">
+                    <div class="field span-2">
+                        <label for="book-title">书名 <span class="required">*</span></label>
+                        <input id="book-title" maxlength="200" placeholder="请输入书名" required>
+                    </div>
+                    <div class="field">
+                        <label for="book-author">作者</label>
+                        <input id="book-author" maxlength="100" placeholder="作者姓名">
+                    </div>
+                    <div class="field">
+                        <label for="book-isbn">ISBN</label>
+                        <input id="book-isbn" maxlength="50" placeholder="13 位 ISBN">
+                    </div>
+                    <div class="field">
+                        <label for="book-category">分类</label>
+                        <select id="book-category">
+                            <option value="">未分类</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="book-total">总册数 <span class="required">*</span></label>
+                        <input id="book-total" type="number" min="0" max="100000" step="1" value="1" required>
+                        <p class="form-hint" id="available-hint">新增后可借册数等于总册数。</p>
+                    </div>
+                    <div class="field">
+                        <label for="book-publisher">出版社</label>
+                        <input id="book-publisher" maxlength="100" placeholder="出版社">
+                    </div>
+                    <div class="field">
+                        <label for="book-publish-date">出版日期</label>
+                        <input id="book-publish-date" maxlength="20" placeholder="YYYY-MM 或 YYYY-MM-DD">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-ghost" type="button" data-close-modal>取消</button>
+                <button class="btn btn-primary" type="submit" id="book-submit">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>window.LIBRARY_API_BASE = new URL('../../api/v1/', document.baseURI).toString();</script>
+<script src="../js/api.js"></script>
+<script src="../js/pages/catalog-common.js"></script>
+<script src="../js/pages/admin-books.js"></script>
+</body>
+</html>

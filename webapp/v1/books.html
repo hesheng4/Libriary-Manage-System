@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1B2838">
+    <title>书库检索 · 图书借阅管理系统</title>
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/catalog.css">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <span class="brand-mark"></span>
+            <span>图书借阅管理系统</span>
+        </a>
+        <div class="topbar-right">
+            <span class="env-badge">M2 书库</span>
+            <a class="topbar-link" href="index.html">工作台</a>
+            <span class="topbar-user" id="current-user">访客</span>
+            <a class="btn btn-ghost" id="auth-action" href="login.html">登录</a>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <p class="nav-group">书库</p>
+            <a class="nav-item is-active" href="books.html">图书查询</a>
+            <span class="nav-item disabled">图书推荐 <em>M7</em></span>
+
+            <p class="nav-group">个人</p>
+            <span class="nav-item disabled">我的借阅 <em>M3</em></span>
+            <span class="nav-item disabled">我的预约 <em>M4</em></span>
+            <span class="nav-item disabled">我的评论 <em>M5</em></span>
+            <span class="nav-item disabled">个人中心 <em>M1</em></span>
+
+            <p class="nav-group">管理</p>
+            <a class="nav-item" data-admin-only hidden href="admin/books.html">图书管理</a>
+            <a class="nav-item" data-admin-only hidden href="admin/categories.html">分类管理</a>
+            <span class="nav-item disabled">数据统计 <em>M8</em></span>
+
+            <div class="sidebar-foot">
+                <span>v0.1.0 · 简单栈</span>
+                <span>公开检索 · 无需登录</span>
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="page-head">
+                <p class="eyebrow">M2 · 馆藏目录</p>
+                <h1>书库检索</h1>
+                <p class="lede">按书名、作者、ISBN、出版社或分类查找馆藏；登录后可借阅、预约与评论（M3–M5 接入）。</p>
+            </section>
+
+            <form class="toolbar" id="search-form">
+                <div class="control grow">
+                    <label for="keyword">关键词</label>
+                    <input type="search" id="keyword" placeholder="搜索书名 / 作者 / ISBN / 出版社" autocomplete="off">
+                </div>
+                <div class="control">
+                    <label for="category-filter">分类</label>
+                    <select id="category-filter">
+                        <option value="">全部分类</option>
+                    </select>
+                </div>
+                <div class="control">
+                    <label for="sort">排序</label>
+                    <select id="sort">
+                        <option value="">最新入藏</option>
+                        <option value="title">书名 A→Z</option>
+                        <option value="available">可借优先</option>
+                    </select>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-primary" type="submit">搜索</button>
+                    <button class="btn btn-ghost" id="advanced-toggle" type="button" aria-expanded="false">高级搜索</button>
+                </div>
+            </form>
+
+            <form class="advanced-panel" id="advanced-panel">
+                <div class="control">
+                    <label for="adv-title">书名</label>
+                    <input id="adv-title" placeholder="精确关键词">
+                </div>
+                <div class="control">
+                    <label for="adv-author">作者</label>
+                    <input id="adv-author" placeholder="作者姓名">
+                </div>
+                <div class="control">
+                    <label for="adv-isbn">ISBN</label>
+                    <input id="adv-isbn" placeholder="ISBN">
+                </div>
+                <div class="control">
+                    <label for="adv-publisher">出版社</label>
+                    <input id="adv-publisher" placeholder="出版社">
+                </div>
+                <div class="control">
+                    <label for="adv-category">分类</label>
+                    <select id="adv-category">
+                        <option value="">全部分类</option>
+                    </select>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">高级检索</button>
+                    <button class="btn btn-ghost" id="advanced-reset" type="button">重置</button>
+                </div>
+            </form>
+
+            <div class="message-stack">
+                <div class="inline-alert" id="page-message"></div>
+            </div>
+
+            <div class="result-bar">
+                <span>馆藏结果 · <strong id="result-count">—</strong></span>
+                <span id="result-mode">关键词检索</span>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>图书</th>
+                        <th>分类</th>
+                        <th>馆藏 / 可借</th>
+                        <th class="hide-sm">出版信息</th>
+                        <th class="ops">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody id="book-rows">
+                    <tr><td colspan="5" class="muted-cell">正在加载馆藏…</td></tr>
+                    </tbody>
+                </table>
+                <div class="empty-state" id="empty-state" hidden>
+                    <strong>没有找到匹配的图书</strong>
+                    <span>试试更换关键词、分类，或清空高级搜索条件。</span>
+                </div>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+        </main>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/pages/catalog-common.js"></script>
+<script src="js/pages/books.js"></script>
+</body>
+</html>
