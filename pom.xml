@@ -93,6 +93,7 @@
                 <directory>src</directory>
                 <excludes>
                     <exclude>**/*.java</exclude>
+                    <exclude>main/webapp/**</exclude>
                 </excludes>
             </resource>
         </resources>

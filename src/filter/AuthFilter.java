@@ -26,10 +26,12 @@ public class AuthFilter implements Filter {
         
         String requestURI = httpRequest.getRequestURI();
 
-        // 允许登录、注册、验证、验证码接口无需认证
+        // 允许登录、注册、验证、验证码、健康检查接口无需认证
         if (requestURI.contains("/api/user/login") ||
             requestURI.contains("/api/user/register") ||
             requestURI.contains("/api/user/verify") ||
+            requestURI.contains("/api/v1/health") ||
+            requestURI.contains("/api/v1/auth/") ||
             requestURI.contains("/api/captcha")) {
             chain.doFilter(request, response);
             return;
